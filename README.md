@@ -31,7 +31,7 @@ Now use the `bit-docs` command-line tool to install the added plugin dependency:
 
 Your project should now support syntax highlighting of source-code snippets in the following languages:
 
-    javascript, js, clike, css, markup, xml, html, mathml, svg
+    javascript, js, clike, css, markup, xml, html, mathml, svg, handlebars, stache
 
 Use the following HTML code to trigger syntax highlighting of a source-code snippet:
 

@@ -21,6 +21,17 @@ require("prismjs/plugins/copy-to-clipboard/prism-copy-to-clipboard");
 require("prismjs/components/prism-typescript");
 require("prismjs/components/prism-jsx");
 require("prismjs/components/prism-tsx");
+require("prismjs/components/prism-markup-templating");
+require("prismjs/components/prism-handlebars");
+Prism.languages.stache = Prism.languages.handlebars;
+
+// Steal may preload Handlebars. Its hooks need the canonical language
+// before they replace template expressions in the surrounding markup.
+Prism.hooks.all["before-tokenize"].unshift(function(env) {
+	if (env.language === "stache") {
+		env.language = "handlebars";
+	}
+});
 
 Prism.languages.insertBefore('javascript', 'template-string', {
 	'html-template-string': {

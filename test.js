@@ -18,6 +18,14 @@ function zombieFixes() {
 				parent.className = this.join(' ');
 			};
 
+			classList.remove = function(token) {
+				var index = this.indexOf(token);
+				if (index !== -1) {
+					this.splice(index, 1);
+					parent.className = this.join(' ');
+				}
+			};
+
 			return classList;
 		}
 	});
@@ -55,7 +63,9 @@ describe("bit-docs-prettify", function() {
 		var docMap = Promise.resolve({
 			index: {
 				name: "index",
-				body: "```javascript\nvar str = 'hello world';\n```\n\n```css\nbody {\n  margin: 0;\n  background: purple;\n}\n```\n\n```shell\npwd\n```\n\n```\n// some misc code\n```"
+				body: "```javascript\nvar str = 'hello world';\n```\n\n```css\nbody {\n  margin: 0;\n  background: purple;\n}\n```\n\n```shell\npwd\n```\n\n```\n// some misc code\n```" +
+					"\n\n```handlebars\n<p>{{#if user}}{{user.name}}{{/if}}</p>\n```" +
+					"\n\n```stache\n<p>{{#if user}}{{user.name}}{{/if}}</p>\n```"
 			}
 		});
 
@@ -80,6 +90,13 @@ describe("bit-docs-prettify", function() {
 							assert.ok(codes[i].parentNode.className.includes("language-"), "parent has a language");
 						}
 					}
+
+					["handlebars", "stache"].forEach(function(language) {
+						var code = browser.window.document.querySelector("code.language-" + language);
+						assert.ok(code.querySelector(".token.tag"), language + " markup");
+						assert.ok(code.querySelector(".token.variable"), language + " variable");
+						assert.ok(code.querySelector(".token.block"), language + " block");
+					});
 
 					close();
 					done();
